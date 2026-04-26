@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+
+    .card {
+      background: #1e293b;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <h1>⚡ Electricity Theft Dashboard</h1>
+
+  <div class="card">
+    <h2>Main Current</h2>
+    <p id="main">0</p>
+  </div>
+
+  <div class="card">
+    <h2>Meter Current</h2>
+    <p id="meter">0</p>
+  </div>
+
+  <div class="card">
+    <h2>Status</h2>
+    <p id="status">Normal</p>
+  </div>
+<script>
+  async function getData() {
+    try {
+      let res = await fetch("http://localhost:3000/data");
+      let data = await res.json();
+
+      updateData(data.main, data.meter);
+    } catch (err) {
+      console.log("Error fetching data");
+    }
+  }
+
+  function updateData(main, meter) {
+    document.getElementById("main").innerText = main;
+    document.getElementById("meter").innerText = meter;
+
+    if (main - meter > 1) {
+      document.getElementById("status").innerText = "⚠ Theft Detected";
+    } else {
+      document.getElementById("status").innerText = "Normal";
+    }
+  }
+
+  setInterval(getData, 2000);
+</script>
+</body>
+</html>
